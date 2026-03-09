@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ──────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 800;
+  font-style: normal;
+}
+
+/* ── OKLCH Design Tokens ─────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Space-dark theme (always dark) */
+    --background: 0.085 0.015 265;
+    --foreground: 0.94 0.015 240;
+
+    --card: 0.11 0.018 260;
+    --card-foreground: 0.94 0.015 240;
+
+    --popover: 0.13 0.02 260;
+    --popover-foreground: 0.94 0.015 240;
+
+    /* Neon cyan as primary */
+    --primary: 0.82 0.18 197;
+    --primary-foreground: 0.085 0.015 265;
+
+    /* Violet as secondary */
+    --secondary: 0.55 0.22 295;
+    --secondary-foreground: 0.96 0.01 240;
+
+    --muted: 0.16 0.025 260;
+    --muted-foreground: 0.58 0.04 250;
+
+    /* Violet accent */
+    --accent: 0.62 0.24 290;
+    --accent-foreground: 0.96 0.01 240;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0.005 0;
+
+    --border: 0.22 0.03 255;
+    --input: 0.18 0.025 258;
+    --ring: 0.72 0.18 197;
+
+    /* Charts */
+    --chart-1: 0.82 0.18 197;
+    --chart-2: 0.62 0.24 290;
+    --chart-3: 0.75 0.18 155;
+    --chart-4: 0.78 0.16 60;
+    --chart-5: 0.65 0.22 25;
+
+    /* Sidebar */
+    --sidebar: 0.1 0.018 262;
+    --sidebar-foreground: 0.94 0.015 240;
+    --sidebar-primary: 0.82 0.18 197;
+    --sidebar-primary-foreground: 0.085 0.015 265;
+    --sidebar-accent: 0.16 0.025 260;
+    --sidebar-accent-foreground: 0.94 0.015 240;
+    --sidebar-border: 0.22 0.03 255;
+    --sidebar-ring: 0.72 0.18 197;
+
+    /* Custom tokens */
+    --neon-cyan: 0.82 0.18 197;
+    --neon-violet: 0.62 0.24 290;
+    --neon-green: 0.78 0.18 155;
+    --deep-space: 0.085 0.015 265;
+    --space-card: 0.11 0.018 260;
+    --glass-border: 0.3 0.05 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-color: oklch(0.085 0.015 265);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.62 0.24 290 / 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.82 0.18 197 / 0.08) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a5f8a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100vh;
+  }
+}
+
+/* ── Custom Utilities ─────────────────────────────────────────── */
+@layer utilities {
+  .glass {
+    background: oklch(0.14 0.02 260 / 0.6);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid oklch(0.3 0.05 255 / 0.3);
+  }
+
+  .glass-card {
+    background: oklch(0.12 0.02 260 / 0.7);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border: 1px solid oklch(0.3 0.06 255 / 0.25);
+  }
+
+  .neon-cyan-glow {
+    box-shadow:
+      0 0 20px oklch(0.82 0.18 197 / 0.3),
+      0 0 60px oklch(0.82 0.18 197 / 0.1);
+  }
+
+  .neon-violet-glow {
+    box-shadow:
+      0 0 20px oklch(0.62 0.24 290 / 0.35),
+      0 0 60px oklch(0.62 0.24 290 / 0.12);
+  }
+
+  .text-neon-cyan {
+    color: oklch(0.82 0.18 197);
+  }
+
+  .text-neon-violet {
+    color: oklch(0.72 0.24 290);
+  }
+
+  .text-neon-green {
+    color: oklch(0.78 0.18 155);
+  }
+
+  .border-neon-cyan {
+    border-color: oklch(0.82 0.18 197 / 0.5);
+  }
+
+  .border-neon-violet {
+    border-color: oklch(0.62 0.24 290 / 0.5);
+  }
+
+  .bg-neon-cyan {
+    background-color: oklch(0.82 0.18 197);
+  }
+
+  .bg-neon-violet {
+    background-color: oklch(0.62 0.24 290);
+  }
+
+  .course-card-hover {
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .course-card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 20px 60px oklch(0.82 0.18 197 / 0.15),
+      0 0 30px oklch(0.62 0.24 290 / 0.1),
+      0 8px 30px oklch(0 0 0 / 0.4);
+    border-color: oklch(0.82 0.18 197 / 0.5);
+  }
+
+  .scan-line {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0.82 0.18 197 / 0.02) 2px,
+      oklch(0.82 0.18 197 / 0.02) 4px
+    );
+  }
+
+  .gradient-text-cyan-violet {
+    background: linear-gradient(
+      135deg,
+      oklch(0.82 0.18 197) 0%,
+      oklch(0.72 0.24 290) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-bright {
+    background: linear-gradient(
+      90deg,
+      oklch(0.95 0.02 240) 0%,
+      oklch(0.82 0.18 197) 50%,
+      oklch(0.88 0.1 220) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.1 0.015 265);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.25 0.05 255);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.18 197);
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-sweep {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Focus styles ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid oklch(0.82 0.18 197);
+  outline-offset: 2px;
+}
+
+/* ── Selection ────────────────────────────────────────────────── */
+::selection {
+  background: oklch(0.82 0.18 197 / 0.3);
+  color: oklch(0.96 0.01 240);
+}
